@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.puntopixel.controller.MainController" stylesheets="@pixel.css"
+      prefWidth="1120" prefHeight="700" spacing="16" styleClass="fondo">
+    <HBox alignment="CENTER_LEFT" spacing="14">
+        <SVGPath fill="#6547DB" content="M0 0h30v6h6v18h-6v6H12v12H0z M12 10v10h13V10z M22 34h8v8h-8z"/>
+        <VBox>
+            <Label text="Punto Pixel" styleClass="titulo"/>
+            <Label text="Cyber  /  Gestión de sesiones" styleClass="suave"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="contador" styleClass="etiqueta"/>
+        <Button text="Actualizar lista" onAction="#recargar"/>
+    </HBox>
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+        <VBox styleClass="panel" spacing="10" prefWidth="350" minWidth="350">
+            <Label fx:id="tituloForm" text="Nueva sesión" styleClass="subtitulo"/>
+            <GridPane hgap="12" vgap="7">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="53"/>
+                    <ColumnConstraints percentWidth="47"/>
+                </columnConstraints>
+                <Label text="Código"/>
+                <Label text="Horas" GridPane.columnIndex="1"/>
+                <TextField fx:id="codigo" promptText="SES-0001" GridPane.rowIndex="1"/>
+                <ComboBox fx:id="horas" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <Label text="Tipo de equipo" GridPane.rowIndex="2"/>
+                <Label text="Estado" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <ComboBox fx:id="tipo" maxWidth="Infinity" GridPane.rowIndex="3"/>
+                <ComboBox fx:id="estado" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+            </GridPane>
+            <Separator/>
+            <VBox fx:id="gamer" spacing="9">
+                <Label text="Gama del PC"/>
+                <ComboBox fx:id="gama" maxWidth="Infinity"/>
+                <CheckBox fx:id="audifonos" text="Arrendar audífonos (+$300)"/>
+            </VBox>
+            <VBox fx:id="oficina" spacing="7" visible="false" managed="false">
+                <Label text="Páginas en blanco y negro (0 a 100)"/>
+                <TextField fx:id="bn" text="0"/>
+                <Label text="Páginas a color (0 a 50)"/>
+                <TextField fx:id="color" text="0"/>
+            </VBox>
+            <VBox fx:id="consola" visible="false" managed="false" spacing="7">
+                <Label text="Consola"/>
+                <ComboBox fx:id="plataforma" maxWidth="Infinity"/>
+                <Label text="Cantidad de controles"/>
+                <ComboBox fx:id="controles" maxWidth="Infinity"/>
+            </VBox>
+            <CheckBox fx:id="cupon" text="Aplicar cupón del 20 %"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <HBox alignment="CENTER_LEFT" styleClass="resumen">
+                <Label text="Total a pagar"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="total" styleClass="importe"/>
+            </HBox>
+            <HBox spacing="8">
+                <Button fx:id="guardar" text="Registrar" defaultButton="true" styleClass="principal"
+                        onAction="#registrar" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                <Button fx:id="limpiar" text="Limpiar" onAction="#cancelar"/>
+            </HBox>
+        </VBox>
+        <VBox styleClass="panel" spacing="14" HBox.hgrow="ALWAYS" minWidth="590">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="Sesiones" styleClass="subtitulo"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="buscar" promptText="Buscar por código" prefWidth="185"/>
+            </HBox>
+            <TableView fx:id="tabla" VBox.vgrow="ALWAYS" fixedCellSize="42">
+                <placeholder><Label text="Sin sesiones para mostrar" styleClass="suave"/></placeholder>
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="105"/>
+                    <TableColumn fx:id="colTipo" text="Equipo" prefWidth="128"/>
+                    <TableColumn fx:id="colHoras" text="Horas" prefWidth="65"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="100"/>
+                    <TableColumn fx:id="colCupon" text="Cupón" prefWidth="68"/>
+                    <TableColumn fx:id="colTotal" text="Total" prefWidth="92"/>
+                </columns>
+            </TableView>
+            <Label fx:id="detalle" wrapText="true" styleClass="suave"/>
+            <HBox spacing="10">
+                <Button fx:id="editar" text="Editar" onAction="#editarSesion"/>
+                <Button fx:id="eliminar" text="Eliminar" styleClass="peligro" onAction="#eliminarSesion"/>
+            </HBox>
+        </VBox>
+    </HBox>
+    <Label fx:id="mensaje" wrapText="true" minHeight="24" maxWidth="Infinity"/>
+</VBox>
