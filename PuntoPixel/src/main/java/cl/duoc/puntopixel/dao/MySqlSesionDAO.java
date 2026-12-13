@@ -66,7 +66,7 @@ public class MySqlSesionDAO implements SesionDAO {
             ps.setString(10, c.getConsola().name());
             ps.setInt(11, c.getCantidadControles());
         } else {
-            throw new SQLException("Tipo de sesión no admitido");
+            throw new SQLException("Tipo de sesión no válido");
         }
     }
 
@@ -100,7 +100,7 @@ public class MySqlSesionDAO implements SesionDAO {
              PreparedStatement ps = cn.prepareStatement(sql)) {
             completar(ps, s);
             ps.setInt(12, s.getId());
-            if (ps.executeUpdate() == 0) throw new PersistenciaException("La sesión ya no existe. Actualiza la lista.");
+            if (ps.executeUpdate() == 0) throw new PersistenciaException("La sesión no existe. Actualize la lista.");
         } catch (SQLException e) {
             throw error("actualizar", e);
         }
@@ -111,7 +111,7 @@ public class MySqlSesionDAO implements SesionDAO {
         try (Connection cn = ConexionBD.getConnection();
              PreparedStatement ps = cn.prepareStatement("DELETE FROM sesion WHERE id=?")) {
             ps.setInt(1, id);
-            if (ps.executeUpdate() == 0) throw new PersistenciaException("La sesión ya no existe. Actualiza la lista.");
+            if (ps.executeUpdate() == 0) throw new PersistenciaException("La sesión no existe. Actualize la lista.");
         } catch (SQLException e) {
             throw error("eliminar", e);
         }
@@ -119,10 +119,10 @@ public class MySqlSesionDAO implements SesionDAO {
 
     private PersistenciaException error(String accion, SQLException e) {
         String motivo = switch (e.getErrorCode()) {
-            case 1062 -> "Ese código ya está registrado.";
-            case 1045, 1044 -> "Revisa el usuario, la clave y los permisos de MySQL.";
-            case 1049, 1146 -> "Ejecuta scripts/puntopixel_mysql.sql en MySQL.";
-            default -> "Revisa MySQL y ConexionBD.java. Código SQL " + e.getSQLState();
+            case 1062 -> "El código ingresado ya está registrado.";
+            case 1045, 1044 -> "Revisar el usuario, la clave y los permisos de MySQL.";
+            case 1049, 1146 -> "Ejecutar scripts/puntopixel_mysql.sql en MySQL.";
+            default -> "Revisar MySQL y ConexionBD.java. Código SQL " + e.getSQLState();
         };
         return new PersistenciaException("Error al " + accion + ". " + motivo, e);
     }

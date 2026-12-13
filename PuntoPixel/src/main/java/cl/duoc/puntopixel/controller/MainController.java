@@ -215,7 +215,7 @@ public class MainController {
         if (aviso.showAndWait().orElse(ButtonType.NO) != ButtonType.YES) return;
         try {
             dao.eliminar(s.getId());
-            cargar("Sesión eliminada.");
+            cargar("Sesión eliminada correctamente.");
         } catch (PersistenciaException e) {
             informar(e.getMessage(), true);
         }
